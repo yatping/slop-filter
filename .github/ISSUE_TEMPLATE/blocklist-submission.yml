@@ -1,0 +1,26 @@
+name: Blocklist submission
+description: Suggest a channel that mostly publishes AI-generated content
+title: "[blocklist] "
+labels: [blocklist]
+body:
+  - type: input
+    id: channel
+    attributes:
+      label: Channel URL
+      placeholder: https://www.youtube.com/@ExampleChannel
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why is this AI-generated content?
+      description: Be specific, e.g. AI voice-over, AI images, upload rate, YouTube's own label.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Links to videos that show it, one per line.
+    validations:
+      required: true

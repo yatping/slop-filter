@@ -1,0 +1,29 @@
+{
+  "name": "slop-filter",
+  "version": "0.1.0",
+  "description": "Hide AI-generated content on YouTube and Facebook.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "validate:blocklists": "node scripts/validate-blocklists.mjs",
+    "postinstall": "wxt prepare",
+    "test:e2e": "wxt build && playwright test",
+    "test:e2e:headed": "wxt build && HEADED=1 playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "wxt": "^0.21.5"
+  }
+}

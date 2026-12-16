@@ -1,0 +1,22 @@
+name: Not working on a page
+description: Videos aren't hidden, or the wrong things are hidden
+labels: [selectors]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: html
+    attributes:
+      label: Card HTML (optional)
+      description: Right-click a card → Inspect → copy outerHTML of the card element.
+      render: html

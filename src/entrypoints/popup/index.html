@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slop Filter</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Slop Filter</h1>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span>On</span>
+      </label>
+    </header>
+
+    <section class="stats">
+      <div><strong id="hidden-today">0</strong><span>hidden today</span></div>
+      <div><strong id="hidden-total">0</strong><span>hidden in total</span></div>
+    </section>
+
+    <section>
+      <label for="threshold">What to hide</label>
+      <select id="threshold">
+        <option value="0.7">Strict</option>
+        <option value="0.85">Balanced</option>
+        <option value="0.99">Only channels I marked</option>
+      </select>
+      <p class="muted" id="threshold-help"></p>
+    </section>
+
+    <section>
+      <label class="row">
+        <input type="checkbox" id="use-community" />
+        <span>Use the community blocklist</span>
+      </label>
+      <p class="muted"><span id="community-status"></span> <button type="button" id="refresh" class="link">Refresh</button></p>
+    </section>
+
+    <section>
+      <h2>Channels you marked as AI <span id="block-count" class="muted"></span></h2>
+      <ul id="block-list" class="list"></ul>
+    </section>
+
+    <section>
+      <h2>Channels you marked as not AI <span id="allow-count" class="muted"></span></h2>
+      <ul id="allow-list" class="list"></ul>
+    </section>
+
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

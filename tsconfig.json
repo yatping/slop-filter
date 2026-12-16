@@ -1,0 +1,15 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "strict": true,
+    "resolveJsonModule": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": [
+    "src",
+    "tests",
+    "e2e",
+    ".wxt/wxt.d.ts",
+    "*.config.ts"
+  ]
+}

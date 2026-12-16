@@ -26,7 +26,7 @@ test('search results: finds cards, hides a blocked channel with a reminder, Show
 
   await blockInStorage(extension, `youtube:${authorId}`, authorName || authorId!);
   const reminder = page.locator('.slop-filter-reminder').first();
-  await expect(reminder).toContainText('Hidden: likely AI');
+  await expect(reminder).toContainText('Hidden: ');
   await expect(reminder).toContainText('as AI');
 
   const hidden = page.locator('.slop-filter-hidden');

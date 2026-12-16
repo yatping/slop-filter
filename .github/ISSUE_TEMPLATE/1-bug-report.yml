@@ -1,0 +1,48 @@
+name: Bug report
+description: Something isn't hidden, the wrong thing is hidden, or something looks broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Most bugs come from the site changing its page layout,
+        so the page URL and, if you can, the HTML of one affected card or post help a lot.
+  - type: dropdown
+    id: site
+    attributes:
+      label: Site
+      options: [YouTube, Facebook]
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: https://www.youtube.com/results?search_query=...
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      description: Shown on chrome://extensions
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: Chrome 143, Firefox 146, Edge 143...
+  - type: textarea
+    id: html
+    attributes:
+      label: HTML of one affected card or post (optional)
+      description: Right-click it → Inspect → right-click the highlighted element → Copy → Copy outerHTML. Remove anything personal.
+      render: html

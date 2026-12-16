@@ -39,10 +39,7 @@ describe('evaluate', () => {
   });
 
   it('combines signals without exceeding 1', () => {
-    const v = evaluate(
-      makeItem({ labels: ['x'] }),
-      makeContext({ community: { [KEY]: { name: 'S', reason: 'r' } } }),
-    );
+    const v = evaluate(makeItem({ labels: ['x'] }), makeContext({ community: { [KEY]: { name: 'S', reason: 'r' } } }));
     expect(v.score).toBeGreaterThan(0.95);
     expect(v.score).toBeLessThanOrEqual(1);
     expect(v.hits.map((h) => h.signal)).toEqual(['platform-label', 'community-blocklist']);

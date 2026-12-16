@@ -10,12 +10,18 @@ export const DEFAULT_SETTINGS: Settings = {
 
 // sync: follows the user across browsers. local: caches and stats.
 export const settingsItem = storage.defineItem<Settings>('sync:settings', { fallback: DEFAULT_SETTINGS });
-export const userBlocklistItem = storage.defineItem<Record<string, AuthorEntry>>('sync:userBlocklist', { fallback: {} });
-export const userAllowlistItem = storage.defineItem<Record<string, AuthorEntry>>('sync:userAllowlist', { fallback: {} });
+export const userBlocklistItem = storage.defineItem<Record<string, AuthorEntry>>('sync:userBlocklist', {
+  fallback: {},
+});
+export const userAllowlistItem = storage.defineItem<Record<string, AuthorEntry>>('sync:userAllowlist', {
+  fallback: {},
+});
 export const communityListItem = storage.defineItem<CommunityList>('local:communityList', {
   fallback: { fetchedAt: 0, source: 'none', entries: {} },
 });
-export const labeledAuthorsItem = storage.defineItem<Record<string, AuthorEntry>>('local:labeledAuthors', { fallback: {} });
+export const labeledAuthorsItem = storage.defineItem<Record<string, AuthorEntry>>('local:labeledAuthors', {
+  fallback: {},
+});
 export const statsItem = storage.defineItem<Stats>('local:stats', {
   fallback: { day: '', hiddenToday: 0, hiddenTotal: 0 },
 });

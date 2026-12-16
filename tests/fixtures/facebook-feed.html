@@ -1,0 +1,63 @@
+<!--
+  Trimmed, anonymized Facebook feed markup. Facebook's class names are generated, so only
+  roles, aria/data attributes and links matter. Refresh from a real page when detection breaks.
+-->
+<div role="main">
+  <div role="feed">
+    <!-- Page post with Meta's "AI info" label -->
+    <div id="post-labeled">
+      <div aria-posinset="1" role="article" aria-labelledby="x1">
+        <div data-ad-rendering-role="profile_name">
+          <h4>
+            <span
+              ><a href="https://www.facebook.com/SlopPage?__cft__[0]=abc&amp;__tn__=-UC*F"
+                ><strong><span>Slop Page</span></strong></a
+              ></span
+            >
+          </h4>
+        </div>
+        <div>
+          <span
+            ><span>2h</span> · <a role="link" href="#"><span>AI info</span></a></span
+          >
+        </div>
+        <div data-ad-rendering-role="story_message">
+          <div dir="auto">"Grandma turned 103 today and baked this cake herself 🥹 Amen? … See more</div>
+        </div>
+        <!-- A comment: nested article, must not become its own item -->
+        <div role="article" aria-label="Comment by Someone">
+          <a href="/someone.commenter"><span>Someone</span></a> nice
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal profile post (numeric id), no label -->
+    <div id="post-friend">
+      <div aria-posinset="2" role="article">
+        <h3>
+          <a href="https://www.facebook.com/profile.php?id=100001234567890&amp;__tn__=R"><strong>Jane Doe</strong></a>
+        </h3>
+        <div data-ad-comet-preview="message">
+          <div dir="auto">Hiking with the family this weekend, the AI info sign at the trailhead was wrong lol</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Group post: author link goes through /groups/<g>/user/<id>/ -->
+    <div id="post-group">
+      <div aria-posinset="3" role="article">
+        <h3>
+          <a href="/groups/123456/"><span>Gardening Club</span></a>
+        </h3>
+        <strong
+          ><a href="/groups/123456/user/100009876543210/"><span>Sam Lee</span></a></strong
+        >
+        <div data-ad-preview="message"><div dir="auto">My tomatoes this year</div></div>
+        <a href="/reel/998877/">reel</a>
+      </div>
+    </div>
+
+    <!-- Loading placeholder: no author, no text -->
+    <div id="post-loading"><div role="progressbar"></div></div>
+  </div>
+</div>

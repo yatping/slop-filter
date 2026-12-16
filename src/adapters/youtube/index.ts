@@ -3,8 +3,7 @@ import type { ContentItem } from '../../core/types';
 import type { PlatformAdapter } from '../types';
 import * as S from './selectors';
 
-const text = (el: Element | null | undefined): string =>
-  (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
+const text = (el: Element | null | undefined): string => (el?.textContent ?? '').replace(/\s+/g, ' ').trim();
 
 function findLabels(els: Iterable<Element>): string[] {
   const labels = new Set<string>();
@@ -30,8 +29,7 @@ function extractCard(el: HTMLElement): ContentItem {
     links.map(text).find(Boolean) ||
     avatarLabel?.slice(S.AVATAR_CHANNEL_PREFIX.length).trim() ||
     undefined;
-  const isShort =
-    el.matches(S.SHORTS_CARD) || el.querySelector('a[href^="/shorts/"]') !== null;
+  const isShort = el.matches(S.SHORTS_CARD) || el.querySelector('a[href^="/shorts/"]') !== null;
 
   return {
     platform: 'youtube',

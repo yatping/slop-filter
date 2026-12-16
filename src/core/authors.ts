@@ -19,7 +19,11 @@ export function normalizeName(name: string): string {
 }
 
 /** The storage key for an item's author: by id when known, else by display name. */
-export function itemAuthorKey(item: { platform: Platform; authorId?: string; authorName?: string }): string | undefined {
+export function itemAuthorKey(item: {
+  platform: Platform;
+  authorId?: string;
+  authorName?: string;
+}): string | undefined {
   if (item.authorId) return authorKey(item.platform, item.authorId);
   if (item.authorName) return nameKey(item.platform, item.authorName);
   return undefined;
@@ -67,4 +71,85 @@ export function lookupAuthor<T extends { name?: string }>(
   }
   const k = index.get(normalizeName(name));
   return k ? { entry: list[k]!, byName: true } : undefined;
+}
+
+/** First path segments on facebook.com that are features, not profiles or pages. */
+const FACEBOOK_RESERVED = new Set([
+  'ads',
+  'bookmarks',
+  'business',
+  'events',
+  'friends',
+  'gaming',
+  'groups',
+  'hashtag',
+  'help',
+  'home.php',
+  'l.php',
+  'live',
+  'login',
+  'marketplace',
+  'media',
+  'memories',
+  'messages',
+  'notifications',
+  'pages',
+  'people',
+  'permalink.php',
+  'photo',
+  'photo.php',
+  'photos',
+  'policies',
+  'privacy',
+  'profile.php',
+  'reel',
+  'reels',
+  'saved',
+  'search',
+  'settings',
+  'share',
+  'sharer',
+  'sharer.php',
+  'stories',
+  'story.php',
+  'videos',
+  'watch',
+]);
+
+/**
+ * Turn a Facebook profile/page link into a stable id: the numeric id when the link has one
+ * (profile.php?id=, /people/Name/<id>, /groups/<g>/user/<id>), else the lowercased vanity name.
+ */
+export function facebookAuthorIdFromHref(href: string | null | undefined): string | undefined {
+  if (!href) return undefined;
+  let url: URL;
+  try {
+    url = new URL(href, 'https://www.facebook.com');
+  } catch {
+    return undefined;
+  }
+  if (!/(^|\.)facebook\.com$/.test(url.hostname)) return undefined;
+  const segs = url.pathname.split('/').filter(Boolean);
+  const first = segs[0]?.toLowerCase();
+  if (!first) return undefined;
+  if (first === 'profile.php') return url.searchParams.get('id')?.match(/^\d+$/)?.[0];
+  if (first === 'people') return segs[2]?.match(/^\d+$/)?.[0];
+  if (first === 'groups' && segs[2] === 'user') return segs[3]?.match(/^\d+$/)?.[0];
+  if (FACEBOOK_RESERVED.has(first)) return undefined;
+  return /^[a-z0-9.\-_]+$/.test(first) ? first : undefined;
+}
+
+/** A link back to an author's page, for the popup's lists. */
+export function authorUrl(key: string, name?: string): string {
+  const [platform, rest = ''] = key.split(/:(.*)/);
+  if (rest.startsWith('name:')) {
+    const q = encodeURIComponent(name ?? rest.slice(5));
+    return platform === 'facebook'
+      ? `https://www.facebook.com/search/top?q=${q}`
+      : `https://www.youtube.com/results?search_query=${q}&sp=EgIQAg%3D%3D`;
+  }
+  if (platform === 'facebook') {
+    return /^\d+$/.test(rest) ? `https://www.facebook.com/profile.php?id=${rest}` : `https://www.facebook.com/${rest}`;
+  }
+  return rest.startsWith('@') ? `https://www.youtube.com/${rest}` : `https://www.youtube.com/channel/${rest}`;
 }

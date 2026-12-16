@@ -36,6 +36,20 @@ function span(className: string, content: string): HTMLSpanElement {
   return s;
 }
 
+/** A short way to name the hidden item in its reminder. */
+export function describe(item: ContentItem): string {
+  const quote = (s: string) => `“${s.replace(/^["“”']+|["“”']+$/g, '')}”`;
+  if (item.title) return quote(item.title);
+  if (item.text) return quote(item.text.length > 80 ? `${item.text.slice(0, 80).trimEnd()}…` : item.text);
+  const kind = {
+    video: 'A video',
+    short: item.platform === 'facebook' ? 'A reel' : 'A Short',
+    post: 'A post',
+    watch: 'A video',
+  }[item.kind];
+  return item.authorName ? `${kind} by ${item.authorName}` : kind;
+}
+
 /** Hide the item's own content and leave a one-line reminder in its place. */
 export function hideWithReminder(item: ContentItem, verdict: Verdict, handlers: ReminderHandlers): void {
   const el = item.element;
@@ -46,10 +60,11 @@ export function hideWithReminder(item: ContentItem, verdict: Verdict, handlers: 
 
   const textBox = document.createElement('div');
   textBox.className = `${P}-reminder-text`;
-  const what = item.title ? `“${item.title}”` : item.kind === 'short' ? 'A Short' : 'A video';
+  const what = describe(item);
+  // Why it was hidden matters most, so it goes first; what was hidden is the second line.
   textBox.append(
-    span(`${P}-reminder-title`, `Hidden: likely AI`),
-    span(`${P}-reminder-reason`, `${what} · ${verdict.hits[0]?.reason ?? ''}`),
+    span(`${P}-reminder-title`, `Hidden: ${verdict.hits[0]?.reason ?? 'likely AI'}`),
+    span(`${P}-reminder-reason`, what),
   );
   textBox.title = verdict.hits.map((h) => `• ${h.reason}`).join('\n');
 

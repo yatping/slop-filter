@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Slop Filter icon: a funnel catching an AI "sparkle". -->
+  <rect width="128" height="128" rx="28" fill="#141821"/>
+  <!-- sparkle -->
+  <path d="M64 10 C66.5 22 70 25.5 82 28 C70 30.5 66.5 34 64 46 C61.5 34 58 30.5 46 28 C58 25.5 61.5 22 64 10 Z" fill="#f5b83d"/>
+  <path d="M90 34 C91 39 92.5 40.5 97.5 41.5 C92.5 42.5 91 44 90 49 C89 44 87.5 42.5 82.5 41.5 C87.5 40.5 89 39 90 34 Z" fill="#f5b83d" opacity="0.85"/>
+  <!-- funnel -->
+  <path d="M22 54 H106 L74 90 V114 H54 V90 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+  <!-- slash through the funnel mouth: blocked -->
+  <path d="M30 60 H98" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+</svg>

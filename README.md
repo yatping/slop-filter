@@ -1,81 +1,122 @@
-# Slop Filter
+<p align="center">
+  <img src="assets/icon.svg" width="96" height="96" alt="Slop Filter icon">
+</p>
 
-A browser extension that hides AI-generated content on YouTube (Facebook is next).
-Hidden items leave a one-line reminder saying why, with **Show** and **Not AI** buttons,
-so nothing disappears without an explanation.
+<h1 align="center">Slop Filter</h1>
 
-Everything runs in your browser. No account, no tracking, no server. The only network
-request is downloading the public community blocklist from this repository.
+<p align="center">
+  A browser extension that hides AI-generated content on YouTube and Facebook.<br>
+  Runs entirely in your browser. No account, no tracking.
+</p>
+
+<p align="center">
+  <a href="https://github.com/yatping/slop-filter/actions/workflows/ci.yml"><img src="https://github.com/yatping/slop-filter/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/yatping/slop-filter/actions/workflows/e2e.yml"><img src="https://github.com/yatping/slop-filter/actions/workflows/e2e.yml/badge.svg" alt="Live site check"></a>
+  <a href="https://github.com/yatping/slop-filter/releases/latest"><img src="https://img.shields.io/github/v/release/yatping/slop-filter?sort=semver" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/yatping/slop-filter" alt="MIT license"></a>
+</p>
+
+---
+
+Hidden videos and posts aren't silently removed. Each leaves a one-line reminder saying
+**why** it was hidden, with **Show** to see it anyway and **Not AI** to stop hiding that account.
+
+<p align="center">
+  <img src="docs/images/youtube.png" width="720" alt="YouTube search results with two videos replaced by Slop Filter reminders">
+  <br><sub>Illustration with made-up videos.</sub>
+</p>
+
+## Features
+
+- **YouTube**: home, subscriptions, search, channel pages, the watch-page sidebar and the
+  Shorts shelf. On a video you open directly, a banner explains why it's flagged instead.
+- **Facebook**: posts in your feed, groups, pages and search.
+- **Uses the sites' own AI labels**: YouTube's "ⓘ AI" / "Altered or synthetic content" and
+  Meta's "AI info".
+- **Mark as AI** on any video or post to hide that account from then on.
+- **Community blocklist**, maintained in this repo with evidence for every entry.
+- **Explains every decision**, and lets you undo it in one click.
+- **Private**: nothing you browse leaves your device. See the [privacy policy](PRIVACY.md).
+
+<p align="center">
+  <img src="docs/images/popup.png" width="280" alt="The Slop Filter popup: on/off switch, hidden counts, strictness setting, community blocklist and your marked accounts">
+</p>
+
+## Install
+
+Store listings are on the way. Until then:
+
+1. Download `slop-filter-<version>-chrome.zip` from the [latest release](https://github.com/yatping/slop-filter/releases/latest) and unzip it.
+2. Open `chrome://extensions` (works in Chrome, Edge, Brave and other Chromium browsers).
+3. Turn on **Developer mode**, click **Load unpacked**, and select the unzipped folder.
+
+For Firefox, use the `-firefox.zip` from the same release via `about:debugging` → **Load Temporary Add-on**.
 
 ## How it decides
 
-No tool can reliably tell AI content from human content, so Slop Filter adds up signals
+No tool can reliably tell AI content from human content, so Slop Filter only uses signals
 it can explain:
 
-| Signal | Score |
-|---|---|
-| You marked the channel as AI | 1.0 |
-| YouTube labels the video "Altered or synthetic content" | 0.95 |
-| The channel is on the [community blocklist](blocklists/youtube.json) | 0.9 |
-| The channel has posted other videos YouTube labeled as AI | 0.75 |
+| Signal                                                      | Score                             |
+| ----------------------------------------------------------- | --------------------------------- |
+| You marked the account as AI                                | 1.0                               |
+| The site labels the content as AI-generated                 | 0.95                              |
+| The account is on the [community blocklist](blocklists/)    | 0.9 (0.8 if matched by name only) |
+| The account has posted other content the site labeled as AI | 0.75                              |
 
-Signals are combined (`1 − Π(1 − score)`), and the item is hidden if the total reaches the
-level set in the popup: **Strict** (0.7), **Balanced** (0.85) or **Only channels I marked** (0.99).
-Channels you mark as **Not AI** are never hidden.
+Signals are combined (`1 − Π(1 − score)`) and the item is hidden if the total reaches the
+level set in the popup: **Strict** (0.7, the default), **Balanced** (0.85) or
+**Only accounts I marked** (0.99). Accounts you mark as **Not AI** are never hidden.
 
-On a watch page the video isn't hidden (you opened it on purpose); a banner explains
-why it's flagged instead.
+## Community blocklist
 
-## Install for development
+The lists in [`blocklists/`](blocklists/) are for accounts that **mostly** publish
+AI-generated content without saying so, not for creators who sometimes use AI tools.
+Every entry needs evidence others can check, and CI rejects entries without it.
+
+- Suggest an account: [blocklist submission](https://github.com/yatping/slop-filter/issues/new?template=2-blocklist-submission.yml)
+- Listed by mistake: [removal request](https://github.com/yatping/slop-filter/issues/new?template=3-blocklist-removal.yml)
+
+The extension downloads the lists from this repo about twice a day, so merged changes
+reach users without a new release.
+
+## Development
+
+Requires Node.js 22+.
 
 ```sh
 npm install
-npm run dev          # opens Chrome with the extension loaded and hot reload
+npm run dev              # Chrome with the extension loaded and hot reload
+npm run dev:firefox
+npm run check            # types, lint, formatting and unit tests
+npm run test:e2e         # live tests against YouTube and Facebook (run `npx playwright install chromium` once)
 ```
-
-Or build it and load it by hand: `npm run build`, open `chrome://extensions`, turn on
-Developer mode, click **Load unpacked** and pick `.output/chrome-mv3`.
-
-```sh
-npm test             # unit + DOM fixture tests, and blocklist validation
-npm run typecheck
-npm run build:firefox
-npm run test:e2e     # builds, then checks the extension on the live YouTube site
-npm run test:e2e:headed   # same, with a visible browser
-```
-
-The live tests (`e2e/`) catch YouTube markup changes. They run weekly in CI and on
-demand, not on every PR. If YouTube shows its "unusual traffic" check, they're skipped
-rather than failed; run them again later. Run `npx playwright install chromium` once first.
-
-## Project layout
 
 ```
 src/
-  core/            detection: types, signals, scoring, blocklist parsing (no DOM)
-  adapters/        one folder per site; all DOM selectors live in */selectors.ts
-  content/         engine (watches the page) and the injected UI
-  storage/         chrome.storage wrappers
-  entrypoints/     background worker, popup, per-site content scripts
-blocklists/        community-maintained lists, validated in CI
-tests/fixtures/    saved snippets of real page markup
-e2e/               Playwright tests against live YouTube
+  core/          detection: signals, scoring, blocklist parsing (no DOM)
+  adapters/      one folder per site; all DOM selectors live in */selectors.ts
+  content/       engine (watches the page) and the injected UI
+  storage/       extension storage wrappers
+  entrypoints/   background worker, popup, per-site content scripts
+blocklists/      community-maintained lists
+tests/           unit tests and saved page markup (fixtures)
+e2e/             Playwright tests against the live sites
 ```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to fix selectors, add a site or a signal,
+and how releases work.
 
 ## Roadmap
 
-- [x] YouTube: feed, search, sidebar, Shorts shelf, watch page banner
-- [x] User and community blocklists, platform AI labels
-- [ ] Facebook adapter (posts, Reels, Meta's "AI info" label)
+- [x] YouTube
+- [x] Facebook
+- [ ] Chrome Web Store and Firefox Add-ons listings
 - [ ] Text and metadata heuristics, each with an explanation
-- [ ] Chrome Web Store and Firefox Add-ons release, translations
+- [ ] Translations of the sites' AI labels beyond English
+- [ ] More sites (Instagram, TikTok, X)
 - [ ] Optional on-device classifier
-
-## Contributing
-
-See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful contributions are fixing
-selectors when YouTube changes its markup and adding blocklist entries with evidence.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Not affiliated with YouTube, Google, Facebook or Meta.

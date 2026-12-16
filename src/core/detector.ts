@@ -3,7 +3,7 @@ import type { ContentItem, DetectorContext, SignalResult, Verdict } from './type
 
 type Signal = (item: ContentItem, ctx: DetectorContext, key: string | undefined) => SignalResult | null;
 
-const who = (item: ContentItem) => item.authorName || item.authorId || 'This channel';
+const who = (item: ContentItem) => item.authorName || item.authorId || 'This account';
 
 /** Scores are tuned against the threshold presets in the popup; change both together. */
 export const SIGNALS: Signal[] = [
@@ -31,7 +31,7 @@ export const SIGNALS: Signal[] = [
     return {
       signal: 'labeled-author',
       score: 0.75,
-      reason: `${who(item)} has posted other videos the platform labeled as AI`,
+      reason: `${who(item)} has posted other content the platform labeled as AI`,
     };
   },
 ];

@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { facebookAdapter } from '../src/adapters/facebook';
 import { youtubeAdapter } from '../src/adapters/youtube';
 import { Engine, type EngineEffects } from '../src/content/engine';
 import type { DetectorContext } from '../src/core/types';
@@ -54,7 +55,9 @@ describe('Engine', () => {
     const { engine } = setup(ctx);
     expect(reminder('card-normal')).not.toBeNull();
     // YouTube reuses the element for a different video.
-    card('card-normal').querySelectorAll('a[href="/@HumanCreator"]').forEach((a) => a.setAttribute('href', '/@Other'));
+    card('card-normal')
+      .querySelectorAll('a[href="/@HumanCreator"]')
+      .forEach((a) => a.setAttribute('href', '/@Other'));
     engine.scan();
     expect(reminder('card-normal')).toBeNull();
   });
@@ -75,5 +78,18 @@ describe('Engine', () => {
     const { engine } = setup(makeContext());
     engine.stop();
     expect(document.querySelector('[class*="slop-filter"]')).toBeNull();
+  });
+});
+
+describe('Engine on Facebook', () => {
+  beforeEach(() => loadFixture('facebook-feed.html'));
+
+  it('hides labeled posts with a reminder quoting the post text', () => {
+    const effects: EngineEffects = { block: vi.fn(), allow: vi.fn(), labeledAuthorSeen: vi.fn(), hidden: vi.fn() };
+    new Engine(facebookAdapter, () => makeContext(), effects).scan();
+    expect(reminder('post-labeled')?.textContent).toContain('“Grandma turned 103');
+    expect(reminder('post-labeled')?.textContent).toContain('Labeled by the platform: "AI info"');
+    expect(reminder('post-friend')).toBeNull();
+    expect(effects.labeledAuthorSeen).toHaveBeenCalledWith('facebook:sloppage', 'Slop Page');
   });
 });

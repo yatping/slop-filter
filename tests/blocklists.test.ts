@@ -45,3 +45,47 @@ describe('parseCommunityList', () => {
     expect(errors.some((e) => e.includes('duplicate'))).toBe(true);
   });
 });
+
+describe('parseCommunityList (facebook)', () => {
+  it('indexes Facebook entries by page name or numeric id', () => {
+    const { entries, errors } = parseCommunityList(
+      {
+        version: 1,
+        platform: 'facebook',
+        entries: [
+          {
+            url: 'https://www.facebook.com/SlopPage',
+            altUrl: 'https://www.facebook.com/profile.php?id=100001234567890',
+            name: 'Slop Page',
+            reason: 'AI images posted as real photos',
+            evidence: ['https://www.facebook.com/SlopPage/posts/1'],
+            added: '2026-12-16',
+          },
+        ],
+      },
+      'facebook',
+    );
+    expect(errors).toEqual([]);
+    expect(Object.keys(entries)).toEqual(['facebook:sloppage', 'facebook:100001234567890']);
+  });
+
+  it('rejects non-profile URLs', () => {
+    const { errors } = parseCommunityList(
+      {
+        version: 1,
+        platform: 'facebook',
+        entries: [
+          {
+            url: 'https://www.facebook.com/groups/1',
+            name: 'x',
+            reason: 'x',
+            evidence: ['https://a.b'],
+            added: '2026-12-16',
+          },
+        ],
+      },
+      'facebook',
+    );
+    expect(errors).toContain('entries[0]: url must be a facebook.com profile or page URL');
+  });
+});

@@ -1,4 +1,4 @@
-import { authorKey, youtubeAuthorIdFromHref } from './authors';
+import { authorKey, facebookAuthorIdFromHref, youtubeAuthorIdFromHref } from './authors';
 import type { CommunityEntry, Platform } from './types';
 
 export interface ParsedCommunityList {
@@ -25,18 +25,7 @@ export function parseCommunityList(raw: unknown, platform: Platform): ParsedComm
     const at = `entries[${i}]`;
     if (typeof e !== 'object' || e === null) return void errors.push(`${at}: not an object`);
     const entry = e as Record<string, unknown>;
-    const ids: string[] = [];
-    if (typeof entry.handle === 'string') {
-      const id = youtubeAuthorIdFromHref(`/${entry.handle}`);
-      if (id?.startsWith('@')) ids.push(id);
-      else errors.push(`${at}: handle must look like "@name"`);
-    }
-    if (typeof entry.channelId === 'string') {
-      const id = youtubeAuthorIdFromHref(`/channel/${entry.channelId}`);
-      if (id) ids.push(id);
-      else errors.push(`${at}: channelId must look like "UC" + 22 characters`);
-    }
-    if (ids.length === 0) errors.push(`${at}: needs a handle or channelId`);
+    const ids = ID_FIELDS[platform](entry, at, errors);
     if (typeof entry.name !== 'string' || !entry.name.trim()) errors.push(`${at}: name is required`);
     if (typeof entry.reason !== 'string' || !entry.reason.trim()) errors.push(`${at}: reason is required`);
     if (!Array.isArray(entry.evidence) || entry.evidence.length === 0 || !entry.evidence.every(isHttpUrl)) {
@@ -52,6 +41,38 @@ export function parseCommunityList(raw: unknown, platform: Platform): ParsedComm
   });
   return { entries, errors };
 }
+
+type IdExtractor = (entry: Record<string, unknown>, at: string, errors: string[]) => string[];
+
+/** Which fields identify an account, per platform. */
+const ID_FIELDS: Record<Platform, IdExtractor> = {
+  youtube(entry, at, errors) {
+    const ids: string[] = [];
+    if (typeof entry.handle === 'string') {
+      const id = youtubeAuthorIdFromHref(`/${entry.handle}`);
+      if (id?.startsWith('@')) ids.push(id);
+      else errors.push(`${at}: handle must look like "@name"`);
+    }
+    if (typeof entry.channelId === 'string') {
+      const id = youtubeAuthorIdFromHref(`/channel/${entry.channelId}`);
+      if (id) ids.push(id);
+      else errors.push(`${at}: channelId must look like "UC" + 22 characters`);
+    }
+    if (ids.length === 0) errors.push(`${at}: needs a handle or channelId`);
+    return ids;
+  },
+  facebook(entry, at, errors) {
+    const ids: string[] = [];
+    for (const field of ['url', 'altUrl'] as const) {
+      if (entry[field] === undefined) continue;
+      const id = typeof entry[field] === 'string' ? facebookAuthorIdFromHref(entry[field]) : undefined;
+      if (id) ids.push(id);
+      else errors.push(`${at}: ${field} must be a facebook.com profile or page URL`);
+    }
+    if (ids.length === 0 && !errors.some((e) => e.startsWith(at))) errors.push(`${at}: needs a url`);
+    return ids;
+  },
+};
 
 function isHttpUrl(v: unknown): boolean {
   if (typeof v !== 'string') return false;

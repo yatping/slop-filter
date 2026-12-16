@@ -1,10 +1,30 @@
 {
   "name": "slop-filter",
-  "version": "0.1.0",
-  "description": "Hide AI-generated content on YouTube and Facebook.",
+  "version": "0.2.0",
+  "description": "Browser extension that hides AI-generated content on YouTube and Facebook.",
+  "keywords": [
+    "browser-extension",
+    "chrome-extension",
+    "firefox-addon",
+    "youtube",
+    "facebook",
+    "ai-generated-content",
+    "content-filter"
+  ],
+  "homepage": "https://github.com/yatping/slop-filter#readme",
+  "bugs": {
+    "url": "https://github.com/yatping/slop-filter/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yatping/slop-filter.git"
+  },
+  "license": "MIT",
   "private": true,
   "type": "module",
-  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "wxt",
     "dev:firefox": "wxt -b firefox",
@@ -17,12 +37,23 @@
     "validate:blocklists": "node scripts/validate-blocklists.mjs",
     "postinstall": "wxt prepare",
     "test:e2e": "wxt build && playwright test",
-    "test:e2e:headed": "wxt build && HEADED=1 playwright test"
+    "test:e2e:headed": "wxt build && HEADED=1 playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test",
+    "zip:firefox": "wxt zip -b firefox"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.0",
     "happy-dom": "^21.0.4",
-    "typescript": "^7.0.2",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0",
     "vitest": "^5.1.2",
     "wxt": "^0.21.5"
   }

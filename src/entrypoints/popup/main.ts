@@ -1,4 +1,5 @@
 import { browser } from 'wxt/browser';
+import { authorUrl } from '../../core/authors';
 import type { AuthorEntry } from '../../core/types';
 import {
   communityListItem,
@@ -14,9 +15,10 @@ import {
 import type { RefreshResult } from '../background';
 
 const THRESHOLD_HELP: Record<string, string> = {
-  '0.7': 'Videos YouTube labels as AI, channels on either blocklist, and channels that have posted labeled AI videos before.',
-  '0.85': 'Videos YouTube labels as AI and channels on either blocklist.',
-  '0.99': 'Only channels you marked as AI yourself.',
+  '0.7':
+    'Content the site labels as AI, accounts on either blocklist, and accounts that have posted labeled AI content before.',
+  '0.85': 'Content the site labels as AI and accounts on either blocklist.',
+  '0.99': 'Only accounts you marked as AI yourself.',
 };
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -52,7 +54,7 @@ async function renderCommunity() {
   const count = Object.keys(list.entries).length;
   const when = list.fetchedAt ? new Date(list.fetchedAt).toLocaleString() : 'never';
   const source = { none: 'not loaded yet', bundled: 'built-in copy', remote: 'online' }[list.source];
-  communityStatus.textContent = `${count} channels (${source}, updated ${when}).`;
+  communityStatus.textContent = `${count} accounts (${source}, updated ${when}).`;
 }
 
 function renderList(listId: string, countId: string, entries: Record<string, AuthorEntry>, list: 'block' | 'allow') {
@@ -63,22 +65,22 @@ function renderList(listId: string, countId: string, entries: Record<string, Aut
   if (keys.length === 0) {
     const li = document.createElement('li');
     li.className = 'muted';
-    li.textContent = list === 'block' ? 'None yet. Hover a video and click “Mark as AI”.' : 'None.';
+    li.textContent = list === 'block' ? 'None yet. Hover a video or post and click “Mark as AI”.' : 'None.';
     ul.append(li);
     return;
   }
   for (const key of keys) {
-    const [, id = key] = key.split(/:(.*)/);
+    const id = key.split(/:(.*)/)[1] ?? key;
     const li = document.createElement('li');
     const a = document.createElement('a');
-    a.href = id.startsWith('@')
-      ? `https://www.youtube.com/${id}`
-      : id.startsWith('name:')
-        ? `https://www.youtube.com/results?search_query=${encodeURIComponent(entries[key]!.name ?? id.slice(5))}&sp=EgIQAg%3D%3D`
-        : `https://www.youtube.com/channel/${id}`;
+    a.href = authorUrl(key, entries[key]!.name);
     a.target = '_blank';
     a.rel = 'noreferrer';
     a.textContent = entries[key]!.name || id;
+    const site = document.createElement('span');
+    site.className = 'site';
+    site.textContent = key.startsWith('facebook:') ? 'Facebook' : 'YouTube';
+    a.prepend(site);
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'link';

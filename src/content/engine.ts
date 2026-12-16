@@ -130,7 +130,10 @@ export class Engine {
     const verdict = evaluate(item, ctx);
     if (!verdict.isSlop || el.getAttribute(DISMISSED) === fp) return;
     showBanner(item, verdict, {
-      onBlock: key && !lookupAuthor(ctx.userBlocklist, key, item.authorName) ? () => this.effects.block(key, item.authorName) : undefined,
+      onBlock:
+        key && !lookupAuthor(ctx.userBlocklist, key, item.authorName)
+          ? () => this.effects.block(key, item.authorName)
+          : undefined,
       onNotAi: key ? () => this.effects.allow(key, item.authorName) : undefined,
       onDismiss: () => {
         el.setAttribute(DISMISSED, fp);
@@ -143,5 +146,11 @@ export class Engine {
 /** What the element currently shows. Empty means "not rendered yet, try later". */
 export function fingerprint(item: ContentItem): string {
   if (!item.authorId && !item.authorName && !item.title) return '';
-  return [item.authorId ?? '', item.authorName ?? '', item.title ?? '', item.labels.join(',')].join('|');
+  return [
+    item.authorId ?? '',
+    item.authorName ?? '',
+    item.title ?? '',
+    item.text?.slice(0, 100) ?? '',
+    item.labels.join(','),
+  ].join('|');
 }

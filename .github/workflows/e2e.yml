@@ -1,19 +1,22 @@
-name: Live YouTube check
+name: Live site check
 
-# Runs against the real site to catch YouTube markup changes. Weekly, and on demand.
+# Runs against the real YouTube and Facebook sites to catch markup changes. Weekly, and on demand.
 on:
   schedule:
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   e2e:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps chromium

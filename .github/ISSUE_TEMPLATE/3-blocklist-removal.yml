@@ -1,0 +1,18 @@
+name: Blocklist removal request
+description: An account is on the community blocklist by mistake
+title: '[removal] '
+labels: [blocklist, removal]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Channel or page URL
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why should it be removed?
+      description: If you run this account, say so. A maintainer will review the original evidence.
+    validations:
+      required: true

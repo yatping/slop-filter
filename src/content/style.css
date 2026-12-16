@@ -5,10 +5,11 @@
 
 .slop-filter-reminder,
 .slop-filter-banner {
-  --sf-fg: var(--yt-spec-text-primary, #0f0f0f);
-  --sf-muted: var(--yt-spec-text-secondary, #606060);
-  --sf-bg: var(--yt-spec-badge-chip-background, rgba(0, 0, 0, 0.05));
-  --sf-btn: var(--yt-spec-10-percent-layer, rgba(0, 0, 0, 0.1));
+  /* Use the site's own theme variables (YouTube, then Facebook) so dark mode just works. */
+  --sf-fg: var(--yt-spec-text-primary, var(--primary-text, #0f0f0f));
+  --sf-muted: var(--yt-spec-text-secondary, var(--secondary-text, #606060));
+  --sf-bg: var(--yt-spec-badge-chip-background, var(--comment-background, rgba(0, 0, 0, 0.05)));
+  --sf-btn: var(--yt-spec-10-percent-layer, var(--secondary-button-background, rgba(0, 0, 0, 0.1)));
   display: flex;
   gap: 12px;
   align-items: center;
@@ -22,6 +23,11 @@
   font-family: 'Roboto', 'Arial', sans-serif;
   font-size: 13px;
   line-height: 1.4;
+}
+
+html[data-slop-filter-platform='facebook'] .slop-filter-reminder,
+html[data-slop-filter-platform='facebook'] .slop-filter-mark {
+  font-family: inherit;
 }
 
 .slop-filter-reminder {
@@ -41,6 +47,12 @@
 
 .slop-filter-reminder-title {
   font-weight: 500;
+}
+
+.slop-filter-reminder .slop-filter-reminder-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .slop-filter-reminder-reason {
@@ -99,6 +111,13 @@ html[dark] .slop-filter-btn:hover {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.15s;
+}
+
+/* On Facebook the top-left corner is the author's avatar; the top-right has the post menu. */
+html[data-slop-filter-platform='facebook'] .slop-filter-mark {
+  top: 12px;
+  left: auto;
+  right: 96px;
 }
 
 .slop-filter-card:hover > .slop-filter-mark,

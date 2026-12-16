@@ -8,7 +8,7 @@
   </head>
   <body>
     <header>
-      <h1>Slop Filter</h1>
+      <h1><img src="/icon/32.png" alt="" width="20" height="20" />Slop Filter</h1>
       <label class="switch">
         <input type="checkbox" id="enabled" />
         <span>On</span>
@@ -25,7 +25,7 @@
       <select id="threshold">
         <option value="0.7">Strict</option>
         <option value="0.85">Balanced</option>
-        <option value="0.99">Only channels I marked</option>
+        <option value="0.99">Only accounts I marked</option>
       </select>
       <p class="muted" id="threshold-help"></p>
     </section>
@@ -35,16 +35,18 @@
         <input type="checkbox" id="use-community" />
         <span>Use the community blocklist</span>
       </label>
-      <p class="muted"><span id="community-status"></span> <button type="button" id="refresh" class="link">Refresh</button></p>
+      <p class="muted">
+        <span id="community-status"></span> <button type="button" id="refresh" class="link">Refresh</button>
+      </p>
     </section>
 
     <section>
-      <h2>Channels you marked as AI <span id="block-count" class="muted"></span></h2>
+      <h2>Marked as AI <span id="block-count" class="muted"></span></h2>
       <ul id="block-list" class="list"></ul>
     </section>
 
     <section>
-      <h2>Channels you marked as not AI <span id="allow-count" class="muted"></span></h2>
+      <h2>Marked as not AI <span id="allow-count" class="muted"></span></h2>
       <ul id="allow-list" class="list"></ul>
     </section>
 

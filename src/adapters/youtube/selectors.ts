@@ -46,7 +46,8 @@ export const BADGE = 'ytd-badge-supported-renderer, badge-shape, .badge, .yt-bad
 /** Watch page. */
 export const WATCH_METADATA = 'ytd-watch-metadata';
 export const WATCH_OWNER_LINK = 'ytd-video-owner-renderer a[href^="/@"], ytd-video-owner-renderer a[href^="/channel/"]';
-export const WATCH_OWNER_NAME = 'ytd-video-owner-renderer ytd-channel-name #text, ytd-video-owner-renderer ytd-channel-name a';
+export const WATCH_OWNER_NAME =
+  'ytd-video-owner-renderer ytd-channel-name #text, ytd-video-owner-renderer ytd-channel-name a';
 export const WATCH_TITLE = 'ytd-watch-metadata h1';
 /** Where YouTube shows "How this content was made" / the synthetic-content disclosure. */
 export const WATCH_DISCLOSURE = [

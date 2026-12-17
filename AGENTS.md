@@ -27,8 +27,7 @@ npm run test:e2e         # builds, then Playwright against the LIVE sites (netwo
 CI (`.github/workflows/ci.yml`) runs typecheck, lint, format check, unit tests and both
 builds on every push and PR. Live e2e tests run weekly, not per PR.
 
-`npm run validate:blocklists` points at a script that doesn't exist. Blocklist files are
-validated by `tests/blocklists.test.ts`, so `npm test` covers them.
+Blocklist files are validated by `tests/blocklists.test.ts`, so `npm test` covers them.
 
 ## Layout
 

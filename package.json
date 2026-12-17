@@ -34,7 +34,6 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:blocklists": "node scripts/validate-blocklists.mjs",
     "postinstall": "wxt prepare",
     "test:e2e": "wxt build && playwright test",
     "test:e2e:headed": "wxt build && HEADED=1 playwright test",

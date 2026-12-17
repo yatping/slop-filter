@@ -104,7 +104,8 @@ tests/           unit tests and saved page markup (fixtures)
 e2e/             Playwright tests against the live sites
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to fix selectors, add a site or a signal,
+See [docs/architecture.md](docs/architecture.md) for how the parts fit together, and
+[CONTRIBUTING.md](CONTRIBUTING.md) for how to fix selectors, add a site or a signal,
 and how releases work.
 
 ## Roadmap

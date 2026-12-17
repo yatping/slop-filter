@@ -65,6 +65,8 @@ Not affiliated with YouTube, Google, Facebook or Meta.
 - Screenshots (1280×800): `screenshot-1-reminders.png`, `screenshot-2-popup.png`
 - Small promo tile (440×280): `promo-small-440x280.png`
 
+Firefox Add-ons: see [firefox.md](firefox.md).
+
 ## Other fields
 
 - Homepage URL: https://github.com/yatping/slop-filter

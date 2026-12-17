@@ -6,6 +6,12 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-17
+
+### Changed
+
+- New logo and extension icon.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added
@@ -32,6 +38,7 @@ and this project uses [Semantic Versioning](https://semver.org/).
   previously seen posting labeled content.
 - Popup with on/off, strictness presets, stats and list management.
 
-[Unreleased]: https://github.com/yatping/slop-filter/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/yatping/slop-filter/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/yatping/slop-filter/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/yatping/slop-filter/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/yatping/slop-filter/releases/tag/v0.1.0
